@@ -1,5 +1,5 @@
 /* 스포츠 컨디셔닝 서폿 — minimal service worker (installable PWA shell) */
-const VERSION = 'support-ansan-v1';
+const VERSION = 'support-ansan-v2';
 const SHELL = [
   './',
   './index.html',
