@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스포츠 컨디셔닝 서폿</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="스포츠 컨디셔닝 서폿 안산점 운영 앱">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="서폿 안산">
+<style>
+  :root {
+    --ink:#16171a;
+    --coral:#f25252;
+    --paper:#ffffff;
+    --muted:rgba(22,23,26,.45);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--paper); color: var(--ink);
+    overflow: hidden; overscroll-behavior: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+                 "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    position: fixed; inset: 0;
+    width: 100%; height: 100vh; height: 100dvh;
+    background: var(--paper);
+  }
+  #app iframe {
+    display: block; width: 100%; height: 100%; border: 0;
+    background: #fff;
+  }
+
+  /* ── splash ─────────────────────────────────────────── */
+  #splash {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; background: var(--paper);
+    transition: opacity .45s ease, visibility .45s ease;
+    padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  }
+  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  #splash .mark {
+    width: 132px; height: 132px; border-radius: 30px;
+    animation: pop .5s cubic-bezier(.2,.9,.25,1) both;
+  }
+  #splash .name { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  #splash .sub  { margin-top: -8px; font-size: 11.5px; color: var(--muted); letter-spacing: .16em; }
+  #splash .bar {
+    width: 124px; height: 3px; margin-top: 4px; border-radius: 99px;
+    background: rgba(22,23,26,.08); overflow: hidden;
+  }
+  #splash .bar i {
+    display: block; width: 40%; height: 100%; border-radius: 99px;
+    background: var(--coral); animation: slide 1.05s ease-in-out infinite;
+  }
+  @keyframes slide { 0%{transform:translateX(-100%)} 100%{transform:translateX(350%)} }
+  @keyframes pop { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+
+  /* ── fallback bar ───────────────────────────────────── */
+  #fallback {
+    position: fixed; left: 12px; right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 30; display: none;
+    align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 10px 10px 16px; border-radius: 14px;
+    background: rgba(255,255,255,.96); color: var(--ink);
+    border: 1px solid rgba(22,23,26,.10);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(22,23,26,.14);
+    font-size: 13px; line-height: 1.3;
+  }
+  #fallback.show { display: flex; }
+  #fallback .txt { color: rgba(22,23,26,.62); }
+  #fallback a {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px;
+    background: var(--ink); color: #fff; font-weight: 700; font-size: 13px;
+    text-decoration: none;
+  }
+  #fallback a:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <iframe
+    id="frame"
+    src="https://script.google.com/macros/s/AKfycbzg5VjTEGjnNGHnYglWFLvOozzyte6vN7SQPzb1iqe0aAUijHUSDPHw8ZRxYWQFoZ5f/exec"
+    title="스포츠 컨디셔닝 서폿"
+    allow="clipboard-write; fullscreen"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<div id="splash" role="status" aria-live="polite">
+  <img class="mark" src="icon-512.png" alt="" width="132" height="132">
+  <div class="name">스포츠 컨디셔닝 서폿</div>
+  <div class="sub">안산점</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<div id="fallback">
+  <span class="txt">화면이 안 뜨면 여기 눌러 열기</span>
+  <a id="fallbackLink" href="https://script.google.com/macros/s/AKfycbzg5VjTEGjnNGHnYglWFLvOozzyte6vN7SQPzb1iqe0aAUijHUSDPHw8ZRxYWQFoZ5f/exec"
+     target="_blank" rel="noopener">새 창으로 열기</a>
+</div>
+
+<noscript>
+  <p style="padding:24px;font-size:14px;line-height:1.6">
+    이 화면을 열려면 브라우저의 JavaScript를 켜 주세요.<br>
+    <a style="color:#f25252" target="_blank" rel="noopener"
+       href="https://script.google.com/macros/s/AKfycbzg5VjTEGjnNGHnYglWFLvOozzyte6vN7SQPzb1iqe0aAUijHUSDPHw8ZRxYWQFoZ5f/exec">여기서 바로 열기</a>
+  </p>
+</noscript>
+
+<script>
+(function () {
+  var splash   = document.getElementById('splash');
+  var frame    = document.getElementById('frame');
+  var fallback = document.getElementById('fallback');
+  var started  = Date.now();
+  var revealed = false;
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    var wait = Math.max(0, 700 - (Date.now() - started));
+    setTimeout(function () { splash.classList.add('hide'); }, wait);
+  }
+
+  // The iframe's load event can fire even when a browser blocks the embedded
+  // page, so the escape hatch is driven by a timeout as well as by load.
+  frame.addEventListener('load', function () {
+    reveal();
+    setTimeout(function () { fallback.classList.remove('show'); }, 400);
+  });
+
+  var t = setTimeout(function () {
+    reveal();
+    fallback.classList.add('show');
+  }, 6500);
+
+  window.addEventListener('message', function () {
+    clearTimeout(t);
+    reveal();
+    fallback.classList.remove('show');
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
