@@ -3,7 +3,7 @@
 스포츠 컨디셔닝 서폿 안산점의 Google Apps Script 웹앱을 휴대폰 홈 화면에서
 앱처럼 열 수 있게 감싼 PWA 페이지입니다.
 
-- 앱 주소: https://malin920726-spec.github.io/support-ansan-app/
+- 앱 주소: https://malin920726-spec.github.io/support_ansan_app/
 - 안쪽 화면: Apps Script 웹앱(`/exec`)을 전체 화면 iframe으로 표시
 - 홈 화면 추가: Android Chrome → 메뉴의 **앱 설치** / iPhone Safari → 공유 → **홈 화면에 추가**
 
